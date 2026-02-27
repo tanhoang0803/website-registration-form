@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Bootcamp — Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Success Screen (outside #app so it overlays everything) -->
+<div id="success-screen" class="success-screen hidden">
+    <div class="success-card">
+        <div class="success-icon">&#10003;</div>
+        <h2>You're in!</h2>
+        <p id="success-message">Your application has been received.</p>
+        <div id="success-details"></div>
+        <button class="btn btn-primary" onclick="resetForm()">Register Another</button>
+    </div>
+</div>
+
+<!-- Main App -->
+<div id="app">
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="logo">&#9889; DevBootcamp</div>
+            <p class="header-sub">Join 2,000+ developers leveling up their careers</p>
+        </div>
+    </header>
+
+    <!-- Progress Nav -->
+    <nav class="progress-nav" aria-label="Form progress">
+        <div class="progress-track">
+            <div class="step-item">
+                <div class="step-circle" id="step-circle-1">1</div>
+                <span class="step-label">Personal</span>
+            </div>
+            <div class="step-connector" id="connector-1"></div>
+            <div class="step-item">
+                <div class="step-circle" id="step-circle-2">2</div>
+                <span class="step-label">Background</span>
+            </div>
+            <div class="step-connector" id="connector-2"></div>
+            <div class="step-item">
+                <div class="step-circle" id="step-circle-3">3</div>
+                <span class="step-label">Preferences</span>
+            </div>
+            <div class="step-connector" id="connector-3"></div>
+            <div class="step-item">
+                <div class="step-circle" id="step-circle-4">4</div>
+                <span class="step-label">Review</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <form id="registration-form" novalidate>
+
+            <!-- ── Step 1: Personal Info ─────────────────────────── -->
+            <div class="form-step active" id="step-1">
+                <div class="step-header">
+                    <h2>Personal Information</h2>
+                    <p>Tell us about yourself to get started.</p>
+                </div>
+
+                <div class="form-card">
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="first-name">First Name <span class="req">*</span></label>
+                            <input type="text" id="first-name" name="firstName" placeholder="Jane" autocomplete="given-name">
+                            <span class="error-msg" id="err-first-name"></span>
+                        </div>
+                        <div class="field-group">
+                            <label for="last-name">Last Name <span class="req">*</span></label>
+                            <input type="text" id="last-name" name="lastName" placeholder="Smith" autocomplete="family-name">
+                            <span class="error-msg" id="err-last-name"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="email">Email Address <span class="req">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email">
+                            <span class="error-msg" id="err-email"></span>
+                        </div>
+                        <div class="field-group">
+                            <label for="phone">Phone Number <span class="optional">(optional)</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel">
+                            <span class="error-msg" id="err-phone"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group field-narrow">
+                            <label for="age">Age <span class="optional">(optional)</span></label>
+                            <input type="number" id="age" name="age" min="15" max="99" placeholder="e.g. 25">
+                            <span class="error-msg" id="err-age"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="password">Password <span class="req">*</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password"
+                                   placeholder="Create a strong password (min. 8 chars)"
+                                   autocomplete="new-password">
+                            <button type="button" class="toggle-pw" id="toggle-pw"
+                                    aria-label="Toggle password visibility">
+                                <span id="pw-eye">&#128065;</span>
+                            </button>
+                        </div>
+                        <div class="strength-bar-track">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <span class="strength-label" id="strength-label"></span>
+                        <span class="error-msg" id="err-password"></span>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <span></span>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ── Step 2: Background ─────────────────────────────── -->
+            <div class="form-step" id="step-2">
+                <div class="step-header">
+                    <h2>Your Background</h2>
+                    <p>Help us understand where you're coming from.</p>
+                </div>
+
+                <div class="form-card">
+                    <div class="field-group">
+                        <label for="role">Current Role <span class="req">*</span></label>
+                        <select id="role" name="role">
+                            <option value="" disabled selected>Select your current role</option>
+                            <option value="student">Student</option>
+                            <option value="employed">Employed (non-tech)</option>
+                            <option value="developer">Working Developer</option>
+                            <option value="freelancer">Freelancer</option>
+                            <option value="career-changer">Career Changer</option>
+                            <option value="unemployed">Currently Unemployed</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-msg" id="err-role"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Experience Level <span class="req">*</span></label>
+                        <div class="radio-cards" id="experience-cards">
+                            <label class="radio-card">
+                                <input type="radio" name="experience" value="none">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#127807;</span>
+                                    <strong>No Experience</strong>
+                                    <small>Complete beginner</small>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="experience" value="beginner">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#128218;</span>
+                                    <strong>Beginner</strong>
+                                    <small>Some self-study</small>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="experience" value="intermediate">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#128187;</span>
+                                    <strong>Intermediate</strong>
+                                    <small>1&ndash;2 years</small>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="experience" value="advanced">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#128640;</span>
+                                    <strong>Advanced</strong>
+                                    <small>3+ years</small>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="error-msg" id="err-experience"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Tech Stack Familiarity <span class="optional">(select all that apply)</span></label>
+                        <div class="chip-group" id="tech-chips">
+                            <label class="chip"><input type="checkbox" name="tech" value="html-css">HTML/CSS</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="javascript">JavaScript</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="python">Python</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="react">React</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="node">Node.js</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="sql">SQL</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="git">Git</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="typescript">TypeScript</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="java">Java</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="csharp">C#</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="php">PHP</label>
+                            <label class="chip"><input type="checkbox" name="tech" value="rust">Rust</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="github">GitHub Profile URL <span class="optional">(optional)</span></label>
+                        <input type="url" id="github" name="github" placeholder="https://github.com/yourusername">
+                        <span class="error-msg" id="err-github"></span>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn btn-ghost" onclick="prevStep()">&larr; Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ── Step 3: Preferences ────────────────────────────── -->
+            <div class="form-step" id="step-3">
+                <div class="step-header">
+                    <h2>Program Preferences</h2>
+                    <p>Tell us what you're hoping to achieve.</p>
+                </div>
+
+                <div class="form-card">
+                    <div class="field-group">
+                        <label>Program Track <span class="req">*</span></label>
+                        <div class="radio-cards radio-cards-2col" id="program-cards">
+                            <label class="radio-card">
+                                <input type="radio" name="program" value="frontend">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#127912;</span>
+                                    <strong>Frontend</strong>
+                                    <small>HTML, CSS, JS, React</small>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="program" value="backend">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#9881;&#65039;</span>
+                                    <strong>Backend</strong>
+                                    <small>Node, Python, Databases</small>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="program" value="fullstack">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#127760;</span>
+                                    <strong>Full Stack</strong>
+                                    <small>End-to-end development</small>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="program" value="data">
+                                <div class="radio-card-inner">
+                                    <span class="card-icon">&#128202;</span>
+                                    <strong>Data Science</strong>
+                                    <small>ML, Analytics, Python</small>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="error-msg" id="err-program"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="schedule">Preferred Schedule <span class="req">*</span></label>
+                        <select id="schedule" name="schedule">
+                            <option value="" disabled selected>Select a schedule</option>
+                            <option value="full-time">Full-time (40 hrs/week)</option>
+                            <option value="part-time-day">Part-time Days (20 hrs/week)</option>
+                            <option value="part-time-eve">Part-time Evenings &amp; Weekends</option>
+                            <option value="self-paced">Self-paced (flexible)</option>
+                        </select>
+                        <span class="error-msg" id="err-schedule"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Learning Goals <span class="optional">(select all that apply)</span></label>
+                        <div class="chip-group" id="goals-chips">
+                            <label class="chip"><input type="checkbox" name="goals" value="job">Get a dev job</label>
+                            <label class="chip"><input type="checkbox" name="goals" value="freelance">Freelance</label>
+                            <label class="chip"><input type="checkbox" name="goals" value="startup">Build a startup</label>
+                            <label class="chip"><input type="checkbox" name="goals" value="promote">Get promoted</label>
+                            <label class="chip"><input type="checkbox" name="goals" value="portfolio">Build a portfolio</label>
+                            <label class="chip"><input type="checkbox" name="goals" value="skills">Learn new skills</label>
+                            <label class="chip"><input type="checkbox" name="goals" value="switch">Career switch</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="referral">How did you hear about us? <span class="optional">(optional)</span></label>
+                        <select id="referral" name="referral">
+                            <option value="">-- Select an option --</option>
+                            <option value="google">Google / Search</option>
+                            <option value="social">Social Media</option>
+                            <option value="friend">Friend / Colleague</option>
+                            <option value="youtube">YouTube</option>
+                            <option value="podcast">Podcast</option>
+                            <option value="bootcamp-review">Bootcamp Review Site</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn btn-ghost" onclick="prevStep()">&larr; Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ── Step 4: Review & Submit ────────────────────────── -->
+            <div class="form-step" id="step-4">
+                <div class="step-header">
+                    <h2>Review &amp; Submit</h2>
+                    <p>Confirm your information before submitting.</p>
+                </div>
+
+                <div class="form-card">
+                    <div class="summary-section">
+                        <h3 class="summary-heading">Application Summary</h3>
+                        <div id="summary-table"></div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="comments">Additional Comments <span class="optional">(optional)</span></label>
+                        <textarea id="comments" name="comments" rows="4" maxlength="500"
+                                  placeholder="Anything else you'd like us to know?"></textarea>
+                        <span class="char-counter"><span id="char-count">0</span>/500 characters</span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <span>Subscribe to our newsletter for tips, resources, and program updates</span>
+                        </label>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" name="terms">
+                            <span>I agree to the <a href="#" class="link">Terms of Service</a> and
+                                <a href="#" class="link">Privacy Policy</a> <span class="req">*</span></span>
+                        </label>
+                        <span class="error-msg" id="err-terms"></span>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn btn-ghost" onclick="prevStep()">&larr; Back</button>
+                    <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                        Submit Application
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <footer class="app-footer">
+        <p>Created by TanQHoang &mdash;
+            <a href="mailto:hoangquoctan.1996@gmail.com">hoangquoctan.1996@gmail.com</a>
+        </p>
+        <p>&copy; 2024 DevBootcamp. All rights reserved.</p>
+    </footer>
+
+</div><!-- /#app -->
+
+<script src="script.js"></script>
+</body>
+</html>
