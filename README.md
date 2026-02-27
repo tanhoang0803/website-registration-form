@@ -2,6 +2,13 @@
 
 A responsive survey/registration form built with pure HTML5 and CSS3 as part of the FreeCodeCamp curriculum.
 
+## Links
+
+| | URL |
+|---|---|
+| Live Site | https://tanhoang0803.github.io/website-registration-form/ |
+| GitHub Repo | https://github.com/tanhoang0803/website-registration-form |
+
 ## Overview
 
 This project is a static frontend survey form that collects user feedback and preferences. It demonstrates foundational HTML form elements and CSS styling techniques without any external libraries or frameworks.
@@ -30,7 +37,10 @@ This project is a static frontend survey form that collects user feedback and pr
 ```
 Regristration Form/
 ├── index.html   # Main survey form page
-└── style.css    # Stylesheet
+├── style.css    # Stylesheet
+├── script.js    # Client-side scripts
+├── README.md    # Project documentation
+└── CLAUDE.md    # AI tooling context
 ```
 
 ## Getting Started
