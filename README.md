@@ -65,5 +65,6 @@ No build tools or dependencies required.
 ## Author
 
 **TanQHoang** — hoangquoctan.1996@gmail.com
+
 Created: 08/15/2024
 &copy; 2024 WebProject
